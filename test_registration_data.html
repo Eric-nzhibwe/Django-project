@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Registration Data</title>
+</head>
+<body>
+    <h1>Registration Data Test</h1>
+    <p>Open browser console (F12) to see the output</p>
+    
+    <script>
+        // Simulate form data
+        const userData = {
+            username: 'testuser',
+            email: 'test@example.com',
+            password1: 'TestPass123',
+            password2: 'TestPass123',
+            first_name: 'Test',
+            last_name: 'User',
+            phone: '+260123456789'  // Note: using 'phone' like the form
+        };
+        
+        // This is what the JavaScript should create
+        const formattedData = {
+            username: userData.username,
+            email: userData.email,
+            password: userData.password1,
+            password_confirm: userData.password2,
+            first_name: userData.first_name,
+            last_name: userData.last_name,
+            phone_number: userData.phone || userData.phone_number
+        };
+        
+        console.log('=== TEST REGISTRATION DATA ===');
+        console.log('Input userData:', userData);
+        console.log('Output formattedData:', formattedData);
+        console.log('phone_number value:', formattedData.phone_number);
+        console.log('Is phone_number defined?', formattedData.phone_number !== undefined);
+        console.log('Is phone_number null?', formattedData.phone_number === null);
+        
+        // Display on page
+        document.body.innerHTML += '<pre>' + JSON.stringify(formattedData, null, 2) + '</pre>';
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Admin API</title>
+</head>
+<body>
+    <h1>Admin API Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        const token = sessionStorage.getItem('accessToken') || localStorage.getItem('accessToken');
+        const results = document.getElementById('results');
+        
+        if (!token) {
+            results.innerHTML = '<p style="color: red;">No access token found! Please login first.</p>';
+        } else {
+            results.innerHTML = '<p>Testing endpoints with token: ' + token.substring(0, 20) + '...</p>';
+            
+            async function testEndpoint(url, name) {
+                try {
+                    const response = await fetch(url, {
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    const data = await response.json();
+                    
+                    results.innerHTML += `
+                        <div style="margin: 10px 0; padding: 10px; border: 1px solid ${response.ok ? 'green' : 'red'};">
+                            <h3>${name}</h3>
+                            <p>Status: ${response.status} ${response.statusText}</p>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } catch (error) {
+                    results.innerHTML += `
+                        <div style="margin: 10px 0; padding: 10px; border: 1px solid red;">
+                            <h3>${name}</h3>
+                            <p style="color: red;">Error: ${error.message}</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Test all endpoints
+            (async () => {
+                await testEndpoint('/api/admin/user-profile/', 'User Profile');
+                await testEndpoint('/api/admin/stats/', 'Dashboard Stats');
+                await testEndpoint('/api/admin/recent-bookings/?limit=10', 'Recent Bookings');
+                await testEndpoint('/api/admin/recent-users/?limit=5', 'Recent Users');
+            })();
+        }
+    </script>
+</body>
+</html>
