@@ -1,0 +1,283 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'logo/Zam.png' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            text-align: center;
+            color: black;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            border: 2px solid lightgray;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(61, 55, 55, 0.1);
+            list-style-type: none;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            min-height: 150px;
+            background-color: #fff;
+        }
+
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .navbar {
+            background-color: #2c3e50;
+            padding: 15px;
+            color: white;
+        }
+
+        .navbar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .navbar-motto {
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        .enhanced-card {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f1f1f1;
+            margin: 20px auto;
+            max-width: 700px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .footer-links {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: auto;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .logo-title-motto {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+            /* NAVBAR */
+    .navbar {
+      padding: 0.5rem 2rem;
+      background: linear-gradient(to right, lightslategray, whitesmoke);
+      height: 75px;
+      min-height: 75px;
+    }
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-img {
+      height: 50px;
+      width: 50px;
+      object-fit: contain;
+    }
+    .logo-title-motto-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: black;
+    }
+    .navbar-motto {
+      font-size: 0.8rem;
+      color: black;
+      align-self: flex-end;
+    }
+
+    /* Navbar links right aligned */
+    .navbar-links {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      margin-left: auto;
+      margin-bottom: 0;
+      background-color: whitesmoke;
+    }
+    .navbar-links li {
+      position: relative;
+    }
+    .navbar-links a {
+      text-decoration: none;
+
+      color: #000;
+      padding: 0.5rem 1rem;
+      display: block;
+      transition: background 0.2s, color 0.2s;
+    }
+    .navbar-links a:hover {
+      background-color: lightgray;
+      color: #fff;
+      border-radius: 6px;
+    }
+
+    .main-footer {
+        background: black;
+        height: 60px;
+    }
+
+    .footer-content {
+        text-align: center;
+
+    }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg d-flex align-items-center">
+        <div class="container-fluid p-0">
+          <div class="navbar-logo d-flex align-items-center">
+            <img src="{% static 'logo/Zam.png' %}" alt="ZamTravel Logo" class="logo-img">
+            <div class="logo-title-motto-text">
+              <span class="navbar-title">Zam-Travel</span>
+              <span class="navbar-motto">Guiding You Through Zambia</span>
+            </div>
+          </div>
+          <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-links navbar-nav ms-auto">
+                        <li class="nav-item"><a href="/" class="nav-link active">Home</a></li>
+                        <li class="nav-item dropdown enhanced-dropdown">
+                            <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
+                                Options
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/booking/"><i class="fas fa-ticket-alt me-2"></i>Booking</a></li>
+                                <li><a class="dropdown-item" href="/history/"><i class="fas fa-clipboard-list me-2"></i>Management</a></li>
+                                <li><a class="dropdown-item" href="/transport/"><i class="fas fa-bus me-2"></i>Transport</a></li>
+                                <li><a class="dropdown-item" href="/accommodations/"><i class="fas fa-bed me-2"></i>Accommodations</a></li>
+                                <li><a class="dropdown-item" href="/about/"><i class="fas fa-user-tie me-2"></i>About us</a></li>
+                                <li><a class="dropdown-item" href="/profile/"><i class="fas fa-user me-2"></i>User profile</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/auth/"><i class="fas fa-sign-out-alt"></i>Log Out</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                    </ul>
+          </div>
+        </div>
+    </nav>
+    <main>
+        <h1 style="text-align: center;">About Zam-Travel</h1>
+        <section class="section about-section">
+            <div class="enhanced-card">
+                <h2>Our Story</h2>
+                <p>Zam-Travel is a premier travel agency dedicated to showcasing the breathtaking beauty and rich culture of Zambia. Founded in 2010, our mission is to provide unforgettable travel experiences, from the majestic Victoria Falls to the vibrant markets of Lusaka, and and many more.</p>
+            </div>
+        </section>
+        <h3>Our Mission</h3>
+        <ul class="container">
+            <li>Create personalized travel experiences that highlight Zambia's natural wonders.</li>
+            <li>Promote sustainable tourism to preserve our environment and support local communities.</li>
+            <li>Offer exceptional customer service to ensure seamless and memorable journeys.</li>
+        </ul>
+        <h3>Why Choose Us?</h3>
+        <ul class="container">
+            <li><i class="fas fa-map-marked-alt"></i> Expert guides with deep knowledge of Zambia.</li>
+            <li><i class="fas fa-globe-africa"></i> Tailored itineraries for every traveler.</li>
+            <li><i class="fas fa-heart"></i> Commitment to eco-friendly and community-focused travel.</li>
+        </ul>
+    </main>
+    <footer class="main-footer enhanced-footer">
+        <div class="footer-content">
+            <p class="mb-0">Copyright &copy; 2025 ZamTravel. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    // Ensure navigation links work properly
+    document.addEventListener('DOMContentLoaded', function() {
+        // Fix dropdown menu clicks
+        const dropdownItems = document.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href !== '#' && href !== 'javascript:void(0)') {
+                    // Allow normal navigation
+                    window.location.href = href;
+                }
+            });
+        });
+        
+        // Fix navbar collapse on mobile
+        const navbarToggler = document.querySelector('.navbar-toggler');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        
+        if (navbarToggler && navbarCollapse) {
+            // Ensure mobile menu closes when clicking links
+            const navLinks = navbarCollapse.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                });
+            });
+        }
+        
+        // Debug navigation clicks
+        document.querySelectorAll('a[href]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                console.log('Navigation click:', href);
+                
+                // Ensure external links work
+                if (href.startsWith('http')) {
+                    e.preventDefault();
+                    window.open(href, '_blank', 'noopener,noreferrer');
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

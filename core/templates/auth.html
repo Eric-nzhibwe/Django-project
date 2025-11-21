@@ -1,0 +1,424 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication - Welcome! Create account/Login</title>
+    <link rel="icon" type="image/png" href="{% static 'logo/Zam.png' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background:linear-gradient(lightgray, white);
+            min-height: 100vh;
+        }
+        .auth-box {
+            background-color: whitesmoke;
+            border-radius: 20px;
+            border: 2px solid lightblue;
+            padding: 2.5rem 2rem 2rem 2rem;
+            width: 399px;
+            max-width: 400px;
+            margin: 2rem 0;
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .auth-logo {
+            width: 60px;
+            margin-bottom: 0.5rem;
+            border-radius: 15px;
+        }
+        .company-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #2a3b4c;
+        }
+        .company-tagline {
+            color: #6c7a89;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .auth-header-divider {
+            border-bottom: 1px solid #e0e0e0;
+            margin: 0.5rem 0 1.5rem 0;
+        }
+        .auth-form {
+            margin-bottom: 1.2rem;
+            display: none;
+        }
+        .auth-form.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: #f5f7fa;
+            border-radius: 7px;
+            padding: 0.5rem 0.8rem;
+            border: 2px solid darkgray;
+            border-radius: 15px;
+        }
+        .input-group i {
+            color: #8fa1b3;
+            margin-right: 0.6rem;
+        }
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+        }
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="text"]:focus {
+            background: #eaf3fb;
+        }
+        .auth-btn {
+            background: lightslategray;
+            border: none;
+            border-radius: 7px;
+            padding: 0.7rem 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 8px rgba(42,123,228,0.08);
+        }
+        .form-content-container {
+            padding: 1.5rem; /* Internal padding */
+            background-color: #fcfdff; /* Very light background */
+            border: 1px solid #e0e0e0; /* Subtle border */
+            border-radius: 10px; /* Rounded corners */
+            margin-bottom: 1.5rem; /* Space below the container */
+        }
+        .auth-btn:hover {
+            background: darkgray;
+        }
+        .auth-switch {
+            text-align: center;
+            font-size: 0.97rem;
+            margin-top: 0.7rem;
+        }
+        .auth-switch a {
+            color: black;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+        .auth-error {
+            color: #d32f2f;
+            background: #ffeaea;
+            border-radius: 5px;
+            padding: 0.5rem 0.8rem;
+            margin-bottom: 1rem;
+            font-size: 0.98rem;
+            display: none;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            font-size: 0.97rem;
+        }
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+        .modal-content {
+            border-radius: 10px;
+        }
+        .info-tooltip {
+            cursor: help;
+        }
+        .auth-switch-center {
+            text-align: center;
+        }
+        .auth-switch-margin {
+            margin-top: -10px;
+        }
+        .auth-form-hidden {
+            display: none;
+        }
+        .modal-hidden {
+            display: none;
+        }
+        .auth-footer-text {
+            text-align: center;
+        }
+        .input-group.error {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+        .alert {
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+        }
+        .password-strength-meter {
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+        @media (max-width: 600px) {
+            .auth-box {
+                padding: 1.2rem 0.5rem;
+                max-width: 98vw;
+            }
+            .auth-container {
+                min-height: 100dvh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container container py-4">
+        <div class="auth-box mx-auto">
+            <header class="auth-header">
+                <img src="{% static 'logo/Zam.png' %}" alt="Zam-Travel Logo" class="auth-logo">
+                <h2 class="company-title">Zam-Travel</h2>
+                <p class="company-tagline">Travel Agency System</p>
+                <div class="auth-header-divider"></div>
+            </header>
+
+            <form id="loginForm" class="auth-form active" method="post" action="/api/login/" autocomplete="on" novalidate>
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.GET.next|default:'/' }}">
+                <h3>Login</h3><br>
+                
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    {% if form.errors.items|length == 1 %}
+                        Please correct the error below.
+                    {% else %}
+                        Please correct the errors below.
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <div class="form-content-container">
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Email or Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user" aria-hidden="true"></i></span>
+                            <input type="text" id="id_username" name="username" required 
+                                class="form-control" autofocus placeholder="Enter your email or username"
+                                autocomplete="username" aria-label="Email or Username" aria-required="true">
+                        </div>
+                        <div class="invalid-feedback" role="alert">Please enter your email or username.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock" aria-hidden="true"></i></span>
+                            <input type="password" id="id_password" name="password" required 
+                                class="form-control" placeholder="Enter your password"
+                                autocomplete="current-password" aria-label="Password" aria-required="true">
+                            <button type="button" class="btn btn-outline-secondary toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback" role="alert">Please enter your password.</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="remember_me" id="rememberMe" aria-label="Remember me for 14 days">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <a href="#forgot" id="showForgotPasswordLink" class="small" role="button">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 auth-btn" aria-label="Login to your account">Login</button>
+                </div>
+                <p class="auth-switch">
+                    <b>Don't have an account?</b> <a href="#signup" id="showSignup">Sign up</a>
+                </p>
+            </form>
+
+            <form id="signupForm" class="auth-form" method="post" action="/api/auth/register/" autocomplete="on" novalidate style="display: none;">
+                {% csrf_token %}
+                <h3>Create Account</h3>
+                <div class="form-content-container">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label for="first_name" class="form-label">First Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user" aria-hidden="true"></i></span>
+                                <input type="text" id="first_name" name="first_name" class="form-control" placeholder="First name" required aria-required="true" autocomplete="given-name" aria-label="First Name">
+                            </div>
+                            <div class="invalid-feedback" role="alert">Please enter your first name</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="last_name" class="form-label">Last Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user" aria-hidden="true"></i></span>
+                                <input type="text" id="last_name" name="last_name" class="form-control" placeholder="Last name" required aria-required="true" autocomplete="family-name" aria-label="Last Name">
+                            </div>
+                            <div class="invalid-feedback" role="alert">Please enter your last name</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-at" aria-hidden="true"></i></span>
+                            <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required aria-required="true" autocomplete="username" aria-label="Username">
+                        </div>
+                        <div class="invalid-feedback" role="alert">Please choose a username</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                            <input type="email" id="email" name="email" class="form-control" required aria-required="true" autocomplete="email" placeholder="your@email.com" aria-label="Email Address">
+                        </div>
+                        <div class="invalid-feedback" role="alert">Please enter a valid email address</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Contact Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+260" required aria-required="true" autocomplete="tel" pattern="^\+?[0-9]{10,15}$" aria-label="Contact Number">
+                        </div>
+                        <div class="invalid-feedback" role="alert">Please enter a valid phone number</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password1" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock" aria-hidden="true"></i></span>
+                            <input type="password" id="password1" name="password1" class="form-control" placeholder="Create a password" required aria-required="true" autocomplete="new-password" minlength="8" aria-label="Password" aria-describedby="password1Help">
+                            <button type="button" class="btn btn-outline-secondary toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback" role="alert">Password must be at least 8 characters and meet complexity requirements.</div>
+                        <div class="password-strength-container mt-2" id="password1Help">
+                            <div class="progress" style="height: 5px;">
+                                <div class="progress-bar password-strength-meter" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <div class="small text-muted mt-1" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password2" class="form-label">Confirm Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock" aria-hidden="true"></i></span>
+                            <input type="password" id="password2" name="password2" class="form-control" placeholder="Confirm your password" required aria-required="true" autocomplete="new-password" aria-label="Confirm Password">
+                            <button type="button" class="btn btn-outline-secondary toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback" role="alert">Passwords do not match.</div>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="termsAgree" name="termsAgree" required aria-required="true">
+                        <label class="form-check-label" for="termsAgree">
+                            I agree to the <a href="#" id="showTerms" data-bs-toggle="modal" data-bs-target="#termsModal" role="button">Terms & Conditions</a>
+                        </label>
+                        <div class="invalid-feedback" role="alert">You must agree to the terms.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 auth-btn" aria-label="Create your account">Sign Up</button>
+                </div>
+                <p class="auth-switch">
+                    Already have an account? <a href="#login" id="showLogin">Login</a>
+                </p>
+            </form>
+            
+            <form id="forgotPasswordForm" class="auth-form" method="post" action="/api/password-reset/" autocomplete="on" novalidate style="display: none;">
+                <h3>Reset Password</h3>
+                <div class="form-content-container">
+                    <div class="mb-3">
+                        <label for="forgotEmail" class="form-label">Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                            <input type="email" id="forgotEmail" name="forgotEmail" class="form-control" placeholder="Enter your email" required aria-required="true" autocomplete="email" aria-label="Email Address">
+                        </div>
+                        <div class="invalid-feedback" role="alert">Please enter a valid email.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newPassword" class="form-label">New Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock" aria-hidden="true"></i></span>
+                            <input type="password" id="newPassword" name="newPassword" class="form-control" placeholder="New Password" required aria-required="true" autocomplete="new-password" minlength="8" aria-label="New Password">
+                            <button type="button" class="btn btn-outline-secondary toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback" role="alert">Please enter a valid new password.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock" aria-hidden="true"></i></span>
+                            <input type="password" id="confirmNewPassword" name="confirmNewPassword" class="form-control" placeholder="Confirm New Password" required aria-required="true" autocomplete="new-password" aria-label="Confirm New Password">
+                            <button type="button" class="btn btn-outline-secondary toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback" role="alert">Passwords do not match.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 auth-btn" aria-label="Reset your password">Reset Password</button>
+                </div>
+                <p class="auth-switch">
+                    Remembered your password? <a href="#login" id="backToLogin">Back to Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="termsModalLabel">Terms & Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>By creating an account, you agree to our terms and conditions...</p>
+                    <p>This is placeholder text. Replace it with your actual terms of service. You should cover topics like user responsibilities, data usage, booking policies, cancellation policies, and limitations of liability.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <footer class="auth-footer mt-auto">
+        <p class="auth-footer-text">Copyright &copy; 2024 <b>Zam-Travel</b>. All rights reserved. | <a href="/privacy/" id="privacyPolicy">Privacy Policy</a></p>
+    </footer>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- zxcvbn for password strength estimation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+    <!-- Enhanced authentication JavaScript with validation, password strength, and accessibility -->
+    <script src="{% static 'js/django-auth-enhanced.js' %}?v=3"></script>
+</body>
+</html> 

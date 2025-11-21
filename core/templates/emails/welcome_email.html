@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Zam-Travel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .email-container {
+            background-color: #ffffff;
+            margin: 20px auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .welcome-message {
+            font-size: 18px;
+            color: #0d6efd;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-icon {
+            background: #0d6efd;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .feature-text p {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #0d6efd;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #0b5ed7;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #0d6efd;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #0c5460;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .feature-item {
+                flex-direction: column;
+            }
+
+            .feature-icon {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>🎉 Welcome to Zam-Travel!</h1>
+            <p>Guiding You Through Zambia</p>
+        </div>
+
+        <div class="content">
+            <p class="welcome-message">Hello {{ first_name }}! 👋</p>
+
+            <p>Thank you for joining Zam-Travel! We're thrilled to have you as part of our community of explorers and
+                adventurers.</p>
+
+            <p>Your account has been successfully created, and you're now ready to discover the beauty of Zambia with
+                us.</p>
+
+            <div class="info-box">
+                <p><strong>📧 Your Account Details:</strong></p>
+                <p>Username: <strong>{{ username }}</strong></p>
+                <p>Email: <strong>{{ email }}</strong></p>
+            </div>
+
+            <div class="features">
+                <h2 style="margin-top: 0; color: #333; font-size: 20px;">What You Can Do Now:</h2>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🗺️</div>
+                    <div class="feature-text">
+                        <h3>Explore Destinations</h3>
+                        <p>Browse our curated selection of Zambia's most beautiful locations and attractions.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🎫</div>
+                    <div class="feature-text">
+                        <h3>Book Your Tours</h3>
+                        <p>Easily book tours, accommodations, and transport all in one place.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-text">
+                        <h3>Manage Bookings</h3>
+                        <p>View your booking history, track status, and manage your trips effortlessly.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">💬</div>
+                    <div class="feature-text">
+                        <h3>Get Support</h3>
+                        <p>Our team is here to help you plan the perfect Zambian adventure.</p>
+                    </div>
+                </div>
+            </div>
+
+            <center>
+                <a href="https://yourwebsite.com/destinations/" class="cta-button">Start Exploring</a>
+            </center>
+
+            <h3 style="color: #333; margin-top: 30px;">Quick Tips to Get Started:</h3>
+            <ul style="color: #666; line-height: 1.8;">
+                <li>Complete your profile to personalize your experience</li>
+                <li>Browse our featured destinations for inspiration</li>
+                <li>Check out our special offers and packages</li>
+                <li>Download our mobile app for booking on the go</li>
+                <li>Follow us on social media for travel tips and updates</li>
+            </ul>
+
+            <div class="info-box">
+                <p><strong>💡 Pro Tip:</strong> Book early to get the best rates and availability for popular
+                    destinations!</p>
+            </div>
+
+            <p style="margin-top: 30px;">If you have any questions or need assistance, don't hesitate to reach out to
+                our support team at <a href="mailto:support@zam-travel.com"
+                    style="color: #0d6efd;">support@zam-travel.com</a> or call us at <strong>+260-XXX-XXXX</strong>.</p>
+
+            <p style="margin-top: 20px;">Happy travels!</p>
+            <p style="margin-top: 10px;"><strong>The Zam-Travel Team</strong></p>
+        </div>
+
+        <div class="footer">
+            <p><strong>Zam-Travel</strong></p>
+            <p>Guiding You Through Zambia</p>
+
+            <div class="social-links">
+                <a href="https://facebook.com/zamtravel">Facebook</a> |
+                <a href="https://twitter.com/zamtravel">Twitter</a> |
+                <a href="https://instagram.com/zamtravel">Instagram</a>
+            </div>
+
+            <p style="margin-top: 20px; font-size: 12px; color: #999;">
+                You're receiving this email because you created an account at Zam-Travel.<br>
+                If you didn't create this account, please contact us immediately.
+            </p>
+
+            <p style="margin-top: 15px;">&copy; 2025 Zam-Travel. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+
+</html>

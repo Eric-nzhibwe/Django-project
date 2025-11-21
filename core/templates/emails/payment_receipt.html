@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Receipt</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Courier New', monospace; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="padding: 40px 20px;">
+        <tr>
+            <td align="center">
+                <table width="700" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border: 2px solid #333333;">
+                    <!-- Header -->
+                    <tr>
+                        <td style="padding: 40px; border-bottom: 2px dashed #333333;">
+                            <table width="100%" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td width="50%">
+                                        <img src="https://zamtravel.com/static/logo/Zam.png" alt="ZamTravel" style="width: 80px; height: 80px;">
+                                    </td>
+                                    <td width="50%" style="text-align: right;">
+                                        <h1 style="margin: 0; font-size: 32px; color: #333333;">RECEIPT</h1>
+                                        <p style="margin: 5px 0 0 0; font-size: 14px; color: #666666;">Official Payment Receipt</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Company & Customer Info -->
+                    <tr>
+                        <td style="padding: 30px 40px;">
+                            <table width="100%" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td width="50%" style="vertical-align: top;">
+                                        <h3 style="margin: 0 0 15px 0; font-size: 16px; color: #333333;">FROM:</h3>
+                                        <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #666666;">
+                                            <strong style="color: #333333;">ZamTravel Ltd</strong><br>
+                                            Lusaka, Zambia<br>
+                                            Phone: +260 123 456 789<br>
+                                            Email: info@zamtravel.com<br>
+                                            Tax ID: ZM123456789
+                                        </p>
+                                    </td>
+                                    <td width="50%" style="vertical-align: top; text-align: right;">
+                                        <h3 style="margin: 0 0 15px 0; font-size: 16px; color: #333333;">TO:</h3>
+                                        <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #666666;">
+                                            <strong style="color: #333333;">{{ customer_name }}</strong><br>
+                                            {{ customer_email }}<br>
+                                            {% if customer_phone %}{{ customer_phone }}<br>{% endif %}
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Receipt Details -->
+                    <tr>
+                        <td style="padding: 0 40px 30px 40px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8f9fa; border: 1px solid #dee2e6;">
+                                <tr>
+                                    <td style="padding: 20px;">
+                                        <table width="100%" cellpadding="8" cellspacing="0">
+                                            <tr>
+                                                <td style="font-size: 14px; color: #666666;">Receipt Number:</td>
+                                                <td style="font-size: 14px; color: #333333; font-weight: bold; text-align: right;">{{ receipt_number }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size: 14px; color: #666666;">Transaction ID:</td>
+                                                <td style="font-size: 14px; color: #333333; font-weight: bold; text-align: right;">{{ transaction_id }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size: 14px; color: #666666;">Booking ID:</td>
+                                                <td style="font-size: 14px; color: #333333; font-weight: bold; text-align: right;">{{ booking_id }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size: 14px; color: #666666;">Payment Date:</td>
+                                                <td style="font-size: 14px; color: #333333; font-weight: bold; text-align: right;">{{ payment_date }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-size: 14px; color: #666666;">Payment Method:</td>
+                                                <td style="font-size: 14px; color: #333333; font-weight: bold; text-align: right;">{{ payment_method }}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Itemized Breakdown -->
+                    <tr>
+                        <td style="padding: 0 40px 30px 40px;">
+                            <h3 style="margin: 0 0 15px 0; font-size: 18px; color: #333333; border-bottom: 2px solid #333333; padding-bottom: 10px;">PAYMENT BREAKDOWN</h3>
+                            <table width="100%" cellpadding="12" cellspacing="0" style="border: 1px solid #dee2e6;">
+                                <thead>
+                                    <tr style="background-color: #f8f9fa;">
+                                        <th style="text-align: left; font-size: 14px; color: #333333; border-bottom: 1px solid #dee2e6;">Description</th>
+                                        <th style="text-align: center; font-size: 14px; color: #333333; border-bottom: 1px solid #dee2e6;">Qty</th>
+                                        <th style="text-align: right; font-size: 14px; color: #333333; border-bottom: 1px solid #dee2e6;">Unit Price</th>
+                                        <th style="text-align: right; font-size: 14px; color: #333333; border-bottom: 1px solid #dee2e6;">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="font-size: 14px; color: #666666; padding: 12px; border-bottom: 1px solid #dee2e6;">
+                                            <strong style="color: #333333;">{{ tour_name }}</strong><br>
+                                            <small>Travel Date: {{ travel_date }}</small>
+                                        </td>
+                                        <td style="font-size: 14px; color: #666666; text-align: center; padding: 12px; border-bottom: 1px solid #dee2e6;">{{ number_of_people }}</td>
+                                        <td style="font-size: 14px; color: #666666; text-align: right; padding: 12px; border-bottom: 1px solid #dee2e6;">{{ currency }} {{ amount_per_person }}</td>
+                                        <td style="font-size: 14px; color: #333333; font-weight: bold; text-align: right; padding: 12px; border-bottom: 1px solid #dee2e6;">{{ currency }} {{ tour_total }}</td>
+                                    </tr>
+                                    {% if transport_cost %}
+                                    <tr>
+                                        <td style="font-size: 14px; color: #666666; padding: 12px; border-bottom: 1px solid #dee2e6;">
+                                            <strong style="color: #333333;">{{ transport_type }}</strong><br>
+                                            <small>{{ departure_location }} → {{ arrival_location }}</small>
+                                        </td>
+                                        <td style="font-size: 14px; color: #666666; text-align: center; padding: 12px; border-bottom: 1px solid #dee2e6;">{{ number_of_people }}</td>
+                                        <td style="font-size: 14px; color: #666666; text-align: right; padding: 12px; border-bottom: 1px solid #dee2e6;">{{ currency }} {{ transport_per_person }}</td>
+                                        <td style="font-size: 14px; color: #333333; font-weight: bold; text-align: right; padding: 12px; border-bottom: 1px solid #dee2e6;">{{ currency }} {{ transport_cost }}</td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background-color: #f8f9fa;">
+                                        <td colspan="3" style="font-size: 16px; color: #333333; font-weight: bold; padding: 15px; text-align: right;">SUBTOTAL:</td>
+                                        <td style="font-size: 16px; color: #333333; font-weight: bold; padding: 15px; text-align: right;">{{ currency }} {{ subtotal }}</td>
+                                    </tr>
+                                    {% if tax_amount %}
+                                    <tr>
+                                        <td colspan="3" style="font-size: 14px; color: #666666; padding: 10px 15px; text-align: right;">Tax ({{ tax_rate }}%):</td>
+                                        <td style="font-size: 14px; color: #666666; padding: 10px 15px; text-align: right;">{{ currency }} {{ tax_amount }}</td>
+                                    </tr>
+                                    {% endif %}
+                                    <tr style="background-color: #333333;">
+                                        <td colspan="3" style="font-size: 20px; color: #ffffff; font-weight: bold; padding: 20px 15px; text-align: right;">TOTAL PAID:</td>
+                                        <td style="font-size: 20px; color: #ffffff; font-weight: bold; padding: 20px 15px; text-align: right;">{{ currency }} {{ total_amount }}</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Payment Status -->
+                    <tr>
+                        <td style="padding: 0 40px 30px 40px;">
+                            <div style="background-color: #d4edda; border: 1px solid #c3e6cb; padding: 20px; text-align: center; border-radius: 4px;">
+                                <p style="margin: 0; font-size: 18px; color: #155724; font-weight: bold;">
+                                    ✓ PAYMENT RECEIVED - THANK YOU!
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Terms & Notes -->
+                    <tr>
+                        <td style="padding: 0 40px 30px 40px;">
+                            <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #333333;">TERMS & CONDITIONS:</h4>
+                            <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #666666;">
+                                • This receipt is valid for the services described above.<br>
+                                • Cancellations must be made at least 48 hours before travel date.<br>
+                                • Refunds are subject to our cancellation policy.<br>
+                                • Please present this receipt or booking ID on the day of travel.<br>
+                                • For any queries, contact us at support@zamtravel.com
+                            </p>
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 30px 40px; background-color: #f8f9fa; border-top: 2px dashed #333333; text-align: center;">
+                            <p style="margin: 0 0 10px 0; font-size: 14px; color: #333333; font-weight: bold;">
+                                Thank you for choosing ZamTravel!
+                            </p>
+                            <p style="margin: 0; font-size: 12px; color: #666666;">
+                                This is a computer-generated receipt and does not require a signature.<br>
+                                For support: +260 123 456 789 | support@zamtravel.com
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

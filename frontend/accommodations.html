@@ -1,0 +1,587 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accommodations</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/App.css' %}">
+  <link rel="icon" type="image/png" href="{% static 'logo/Zam.png' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(white, whitesmoke);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      padding: 0.5rem 2rem;
+      background: linear-gradient(to left, lightgray, whitesmoke);
+      height: 75px;
+      min-height: 75px;
+    }
+
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-img {
+      height: 50px;
+      width: 50px;
+      object-fit: contain;
+      border-radius: 20px;
+    }
+
+    .logo-title-motto-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: black;
+    }
+
+    .navbar-motto {
+      font-size: 0.8rem;
+      color: black;
+      align-self: flex-end;
+    }
+
+    .navbar-links {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      margin-left: auto;
+      margin-bottom: 0;
+      background: lightgray;
+    }
+
+    .navbar-links li {
+      position: relative;
+    }
+
+    .navbar-links a {
+      text-decoration: none;
+      color: #000;
+      padding: 0.5rem 1rem;
+      display: block;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .accommodation-section {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 1.5rem;
+      padding: 2.5rem 1.5rem;
+      box-shadow: 0 4px 24px rgba(60, 60, 60, 0.10);
+      max-width: 1100px;
+      margin: 2rem auto;
+    }
+
+    .accommodation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .accommodation-card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .accommodation-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+    }
+
+    .accommodation-img {
+      width: 100%;
+      max-width: 260px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .accommodation-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: black;
+      margin-bottom: 0.5rem;
+    }
+
+    .accommodation-details {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .accommodation-btn {
+      background: lightslategrey;
+      color: black;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.5rem 1.5rem;
+      font-weight: 500;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+
+    .accommodation-btn:hover {
+      background: lightgray;
+    }
+
+    /* FOOTER */
+    .main-footer {
+      background: #343a40;
+      color: #fff;
+      padding: 1rem 0;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg d-flex align-items-center">
+    <div class="container-fluid p-0">
+      <div class="navbar-logo d-flex align-items-center">
+        <img src="{% static 'logo/Zam.png' %}" alt="ZamTravel Logo" class="logo-img">
+        <div class="logo-title-motto-text">
+          <span class="navbar-title">Zam-Travel</span>
+          <span class="navbar-motto">Guiding You Through Zambia</span>
+        </div>
+      </div>
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-links navbar-nav ms-auto">
+          <li class="nav-item"><a href="/" class="nav-link active">Home</a></li>
+          <li class="nav-item dropdown enhanced-dropdown">
+            <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown"
+              data-bs-auto-close="true" aria-expanded="false">
+              Options
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/booking/"><i class="fas fa-ticket-alt me-2"></i>Booking</a></li>
+              <li><a class="dropdown-item" href="/history/"><i class="fas fa-clipboard-list me-2"></i>Management</a>
+              </li>
+              <li><a class="dropdown-item" href="/transport/"><i class="fas fa-bus me-2"></i>Transport</a></li>
+              <li><a class="dropdown-item" href="/accommodations/"><i class="fas fa-bed me-2"></i>Accommodations</a>
+              </li>
+              <li><a class="dropdown-item" href="/about/"><i class="fas fa-user-tie me-2"></i>About us</a></li>
+              <li><a class="dropdown-item" href="/profile/"><i class="fas fa-user me-2"></i>User profile</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="/auth/"><i class="fas fa-sign-out-alt"></i>Log Out</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+        </ul>
+        </li>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="accommodation-section">
+      <h1 style="text-align:center; color: black">
+        <i class="fas fa-hotel me-2"></i>Top Accommodations in Zambia
+      </h1>
+      <p style="text-align:center; color:#555;">Find the best places to stay for your adventure, from luxury lodges to
+        budget-friendly guesthouses.</p>
+      <p style="text-align: center; color: black;">
+        <i class="fas fa-info-circle me-1"></i>Accommodations payments can be made upon arrival.
+      </p>
+
+      <!-- Search and Filter Bar -->
+      <div class="search-filter-container">
+        <div class="row g-3 align-items-end">
+          <!-- Search Bar -->
+          <div class="col-md-4">
+            <label class="form-label"><i class="fas fa-search me-1"></i>Search</label>
+            <input type="text" id="searchInput" class="form-control" placeholder="Search by name or location...">
+          </div>
+
+          <!-- Location Filter -->
+          <div class="col-md-3">
+            <label class="form-label"><i class="fas fa-map-marker-alt me-1"></i>Location</label>
+            <select id="locationFilter" class="form-select">
+              <option value="">All Locations</option>
+              <option value="kafue">Kafue</option>
+              <option value="lusaka">Lusaka</option>
+              <option value="livingstone">Livingstone</option>
+              <option value="luangwa">South Luangwa</option>
+              <option value="bangweulu">Bangweulu</option>
+            </select>
+          </div>
+
+          <!-- Type Filter -->
+          <div class="col-md-3">
+            <label class="form-label"><i class="fas fa-building me-1"></i>Type</label>
+            <select id="typeFilter" class="form-select">
+              <option value="">All Types</option>
+              <option value="lodge">Safari Lodge</option>
+              <option value="hotel">Hotel</option>
+              <option value="guesthouse">Guesthouse</option>
+              <option value="camp">Camp</option>
+            </select>
+          </div>
+
+          <!-- Sort -->
+          <div class="col-md-2">
+            <label class="form-label"><i class="fas fa-sort me-1"></i>Sort By</label>
+            <select id="sortSelect" class="form-select">
+              <option value="popular">Most Popular</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Price Range Slider -->
+        <div class="row mt-3">
+          <div class="col-12">
+            <label class="form-label">
+              <i class="fas fa-money-bill-wave me-1"></i>Price Range:
+              <span id="priceRangeText">K0 - K3000+</span>
+            </label>
+            <input type="range" class="form-range" id="priceRange" min="0" max="3000" step="100" value="3000">
+          </div>
+        </div>
+
+        <!-- Active Filters & Results Count -->
+        <div class="row mt-3">
+          <div class="col-md-6">
+            <div id="activeFilters" class="d-flex gap-2 flex-wrap"></div>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <span class="text-muted">
+              <i class="fas fa-list me-1"></i>
+              <span id="resultsCount">0</span> accommodations found
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accommodation-grid" id="accommodationGrid">
+        <div class="accommodation-card">
+          <img src="{% static 'images/Mukambi.jpg' %}" alt="mukambi lodge" class="accommodation-img">
+          <div class="accommodation-title">Mukambi safari lodge</div>
+          <div class="accommodation-details">Offers chalet accommodation,game drives,and walking safaris.Located in the
+            kafue river area,with scenic views and wildlife spotting opportunities. Price ranges from K700-K750 per
+            night,for a standard room.</div>
+          <a href="/transport/" class="accommodation-btn">Book Now</a>
+        </div>
+
+        <div class="accommodation-card">
+          <img src="{% static 'images/Bangweulu.jpg' %}" alt="Bangweulu lodge" class="accommodation-img">
+          <div class="accommodation-title">Bangweulu bay lodge</div>
+          <div class="accommodation-details">This lodge features only three chalets with lake views,it offers a unique
+            beach like setting in one of Zambia's beach-like lakeshore areas.Prices around K1,395(per person) and K2,326
+            per night.</div>
+          <a href="/transport/" class="accommodation-btn">Book Now</a>
+        </div>
+
+        <div class="accommodation-card">
+          <img src="{% static 'images/mopani.jpg' %}" alt="mopani lodge" class="accommodation-img">
+          <div class="accommodation-title">Mopani safari lodge</div>
+          <div class="accommodation-details">A 2 bedroom cabin with private parking,pool, and breakfast options.Prices
+            around K500 per night</div>
+          <a href="/transport/" class="accommodation-btn">Book Now</a>
+        </div>
+
+        <div class="accommodation-card">
+          <img src="" alt="Urban Comfort Hotel" class="accommodation-img">
+          <div class="accommodation-title">Urban Comfort Hotel</div>
+          <div class="accommodation-details">Modern amenities, central location in Lusaka, and excellent service for
+            business and leisure travelers.</div><br><br><br>
+          <a href="/transport/" class="accommodation-btn">Book Now</a>
+        </div>
+
+        <div class="accommodation-card">
+          <img src="" alt="Urban Comfort Hotel" class="accommodation-img">
+          <div class="accommodation-title">Urban Comfort Hotel</div>
+          <div class="accommodation-details">Modern amenities, central location in Lusaka, and excellent service for
+            business and leisure travelers.</div><br><br><br>
+          <a href="/transport/" class="accommodation-btn">Book Now</a>
+        </div>
+
+        <div class="accommodation-card">
+          <img src="" alt="Urban Comfort Hotel" class="accommodation-img">
+          <div class="accommodation-title">Urban Comfort Hotel</div>
+          <div class="accommodation-details">Modern amenities, central location in Lusaka, and excellent service for
+            business and leisure travelers.</div><br><br><br>
+          <a href="/transport/" class="accommodation-btn">Book Now</a>
+        </div>
+
+        <div class="accommodation-card">
+          <img src="" alt="Urban Comfort Hotel" class="accommodation-img">
+          <div class="accommodation-title">Urban Comfort Hotel</div>
+          <div class="accommodation-details">Modern amenities, central location in Lusaka, and excellent service for
+            business and leisure travelers.</div><br><br><br>
+          <a href="/transport/" class="accommodation-btn">Book Now</a>
+        </div>
+
+        <div class="accommodation-card">
+          <img src="" alt="Urban Comfort Hotel" class="accommodation-img">
+          <div class="accommodation-title">Urban Comfort Hotel</div>
+          <div class="accommodation-details">Modern amenities, central location in Lusaka, and excellent service for
+            business and leisure travelers.</div><br><br><br>
+          <a href="/transport/" class="accommodation-btn">Book Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="main-footer enhanced-footer">
+    <div class="footer-content">
+      <p>Copyright &copy; 2024 Zambia Travel Agency-All rights reserved.</p>
+    </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const dropdownItems = document.querySelectorAll('.dropdown-item');
+      const navbarCollapse = document.getElementById('navbarNavDropdown');
+
+      dropdownItems.forEach(item => {
+        item.addEventListener('click', function () {
+          // Check if the navbar is currently open on mobile
+          if (navbarCollapse.classList.contains('show')) {
+            // Hide the navbar collapse
+            new bootstrap.Collapse(navbarCollapse).hide();
+          }
+        });
+      });
+    });
+  </script>
+
+  <script>
+    // Ensure navigation links work properly
+    document.addEventListener('DOMContentLoaded', function () {
+      // Fix dropdown menu clicks
+      const dropdownItems = document.querySelectorAll('.dropdown-item');
+      dropdownItems.forEach(item => {
+        item.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (href && href !== '#' && href !== 'javascript:void(0)') {
+            // Allow normal navigation
+            window.location.href = href;
+          }
+        });
+      });
+
+      // Fix navbar collapse on mobile
+      const navbarToggler = document.querySelector('.navbar-toggler');
+      const navbarCollapse = document.querySelector('.navbar-collapse');
+
+      if (navbarToggler && navbarCollapse) {
+        // Ensure mobile menu closes when clicking links
+        const navLinks = navbarCollapse.querySelectorAll('a');
+        navLinks.forEach(link => {
+          link.addEventListener('click', function () {
+            if (navbarCollapse.classList.contains('show')) {
+              navbarToggler.click();
+            }
+          });
+        });
+      }
+
+      // Debug navigation clicks
+      document.querySelectorAll('a[href]').forEach(link => {
+        link.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          console.log('Navigation click:', href);
+
+          // Ensure external links work
+          if (href.startsWith('http')) {
+            e.preventDefault();
+            window.open(href, '_blank', 'noopener,noreferrer');
+          }
+        });
+      });
+    });
+  </script>
+
+  <!-- Comprehensive Accommodations Functions -->
+  <script>
+    // ==================== DATA ====================
+    const accommodationsData = [
+      {
+        id: 1,
+        name: "Mukambi Safari Lodge",
+        location: "kafue",
+        type: "lodge",
+        price: 725,
+        rating: 4.5,
+        reviews: 234,
+        image: "{% static 'images/Mukambi.jpg' %}",
+        amenities: ["pool", "wifi", "restaurant", "parking"],
+        badges: ["featured", "popular"],
+        description: "Offers chalet accommodation, game drives, and walking safaris. Located in the Kafue river area.",
+        featured: true
+      },
+      {
+        id: 2,
+        name: "Bangweulu Bay Lodge",
+        location: "bangweulu",
+        type: "lodge",
+        price: 1860,
+        rating: 4.8,
+        reviews: 156,
+        image: "{% static 'images/Bangweulu.jpg' %}",
+        amenities: ["wifi", "restaurant", "beach"],
+        badges: ["featured", "luxury"],
+        description: "Features three exclusive chalets with lake views. Unique beach-like setting.",
+        featured: true
+      },
+      {
+        id: 3,
+        name: "Mopani Safari Lodge",
+        location: "luangwa",
+        type: "lodge",
+        price: 500,
+        rating: 4.2,
+        reviews: 189,
+        image: "{% static 'images/mopani.jpg' %}",
+        amenities: ["pool", "parking", "breakfast", "wifi"],
+        badges: ["best-value"],
+        description: "A 2 bedroom cabin with private parking, pool, and breakfast options.",
+        featured: false
+      },
+      {
+        id: 4,
+        name: "Royal Livingstone Hotel",
+        location: "livingstone",
+        type: "hotel",
+        price: 2500,
+        rating: 5.0,
+        reviews: 412,
+        image: "",
+        amenities: ["pool", "wifi", "restaurant", "spa", "gym", "parking"],
+        badges: ["featured", "luxury", "popular"],
+        description: "Luxury hotel with Victoria Falls views. World-class amenities.",
+        featured: true
+      },
+      {
+        id: 5,
+        name: "Protea Hotel Lusaka",
+        location: "lusaka",
+        type: "hotel",
+        price: 800,
+        rating: 4.0,
+        reviews: 567,
+        image: "",
+        amenities: ["wifi", "restaurant", "pool", "parking", "gym"],
+        badges: ["popular"],
+        description: "Modern amenities, central location in Lusaka.",
+        featured: false
+      }
+    ];
+
+    // State
+    let filteredAccommodations = [...accommodationsData];
+    let wishlist = JSON.parse(localStorage.getItem('accommodationWishlist') || '[]');
+
+    // Render accommodations
+    function renderAccommodations() {
+      const grid = document.getElementById('accommodationGrid');
+      if (!grid) return;
+
+      grid.innerHTML = filteredAccommodations.map(acc => `
+        <div class="accommodation-card">
+          <img src="${acc.image || 'https://via.placeholder.com/260x160?text=' + encodeURIComponent(acc.name)}" 
+               alt="${acc.name}" class="accommodation-img">
+          <div class="accommodation-title">${acc.name}</div>
+          <div class="accommodation-details">${acc.description}</div>
+          <div style="margin: 10px 0;">
+            <strong>K${acc.price}</strong> per night
+          </div>
+          <a href="/booking/" class="accommodation-btn">Book Now</a>
+        </div>
+      `).join('');
+
+      const resultsCount = document.getElementById('resultsCount');
+      if (resultsCount) resultsCount.textContent = filteredAccommodations.length;
+    }
+
+    // Apply filters
+    function applyFilters() {
+      const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+      const location = document.getElementById('locationFilter')?.value || '';
+      const type = document.getElementById('typeFilter')?.value || '';
+      const maxPrice = parseInt(document.getElementById('priceRange')?.value || '3000');
+
+      filteredAccommodations = accommodationsData.filter(acc => {
+        const matchesSearch = acc.name.toLowerCase().includes(searchTerm) ||
+          acc.description.toLowerCase().includes(searchTerm);
+        const matchesLocation = !location || acc.location === location;
+        const matchesType = !type || acc.type === type;
+        const matchesPrice = acc.price <= maxPrice;
+
+        return matchesSearch && matchesLocation && matchesType && matchesPrice;
+      });
+
+      renderAccommodations();
+    }
+
+    // Update price range text
+    function updatePriceRangeText() {
+      const priceRange = document.getElementById('priceRange');
+      const priceText = document.getElementById('priceRangeText');
+      if (priceRange && priceText) {
+        const value = parseInt(priceRange.value);
+        priceText.textContent = value >= 3000 ? 'K0 - K3000+' : `K0 - K${value}`;
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function () {
+      renderAccommodations();
+
+      // Event listeners
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        let timeout;
+        searchInput.addEventListener('input', () => {
+          clearTimeout(timeout);
+          timeout = setTimeout(applyFilters, 300);
+        });
+      }
+
+      ['locationFilter', 'typeFilter', 'sortSelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', applyFilters);
+      });
+
+      const priceRange = document.getElementById('priceRange');
+      if (priceRange) {
+        priceRange.addEventListener('input', updatePriceRangeText);
+        priceRange.addEventListener('change', applyFilters);
+        updatePriceRangeText();
+      }
+    });
+  </script>
+</body>
+
+</html>

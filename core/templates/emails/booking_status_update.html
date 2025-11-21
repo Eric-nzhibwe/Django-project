@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Status Update</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .content {
+            background: #fff;
+            padding: 30px 20px;
+            border: 1px solid #e0e0e0;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .status-completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .booking-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-radius: 0 0 8px 8px;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 style="margin: 0;">📋 Booking Status Update</h1>
+    </div>
+    
+    <div class="content">
+        <p>Dear {{ customer_name }},</p>
+        
+        <p>Your booking status has been updated.</p>
+        
+        <div class="booking-info">
+            <p><strong>Booking ID:</strong> {{ booking.booking_id }}</p>
+            <p><strong>Tour:</strong> {{ booking.tour }}</p>
+            <p><strong>Travel Date:</strong> {{ booking.travel_date|date:"F d, Y" }}</p>
+            <p><strong>New Status:</strong> 
+                <span class="status-badge status-{{ booking.status }}">
+                    {{ booking.status|upper }}
+                </span>
+            </p>
+        </div>
+        
+        {% if booking.status == 'confirmed' %}
+            <p><strong>Great news!</strong> Your booking has been confirmed. We look forward to serving you!</p>
+            <p>Please make sure to:</p>
+            <ul>
+                <li>Arrive 30 minutes before departure</li>
+                <li>Bring a valid ID</li>
+                <li>Complete payment if not already done</li>
+            </ul>
+        {% elif booking.status == 'cancelled' %}
+            <p>Your booking has been cancelled as requested. If you did not request this cancellation, please contact us immediately.</p>
+            <p>If you paid, a refund will be processed within 5-7 business days.</p>
+        {% elif booking.status == 'completed' %}
+            <p>Thank you for traveling with Zam-Travel! We hope you had a wonderful experience.</p>
+            <p>We'd love to hear your feedback. Please take a moment to rate your experience.</p>
+        {% endif %}
+        
+        <p>If you have any questions about this update, please contact us at <a href="mailto:support@zam-travel.com">support@zam-travel.com</a>.</p>
+        
+        <p>Best regards,<br><strong>The Zam-Travel Team</strong></p>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2025 Zam-Travel. All rights reserved.</p>
+        <p>Guiding You Through Zambia</p>
+    </div>
+</body>
+</html>

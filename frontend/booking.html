@@ -1,0 +1,1198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Tour</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/App.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'logo/Zam.png' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Receipt Modal Styles */
+        .receipt-container {
+            padding: 0;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e9ecef;
+            gap: 15px;
+        }
+
+        .receipt-row:last-child {
+            border-bottom: none;
+        }
+
+        .receipt-label {
+            font-weight: 500;
+            color: #6c757d;
+            flex-shrink: 0;
+        }
+
+        .receipt-value {
+            text-align: right;
+            color: #212529;
+            word-break: break-word;
+        }
+
+        .receipt-total {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .receipt-footer {
+            font-size: 0.9em;
+            padding-top: 20px;
+            border-top: 2px dashed #dee2e6;
+            margin-top: 20px;
+        }
+
+        /* Mobile responsive adjustments */
+        @media (max-width: 576px) {
+            .receipt-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .receipt-value {
+                text-align: left;
+                font-weight: 600;
+            }
+
+            .modal-dialog {
+                margin: 0.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init("YOUR_PUBLIC_KEY");
+        })();
+    </script>
+
+    <style>
+        .navbar,
+        .enhanced-navbar {
+            padding: 0.5rem 2rem;
+            background: linear-gradient(to left, lightgray, whitesmoke);
+            height: 75px;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-title-motto {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+            border: 20px;
+        }
+
+        .logo-title-motto-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: black;
+        }
+
+        .navbar-motto {
+            font-size: 0.8rem;
+            color: black;
+            align-self: flex-end;
+        }
+
+        .navbar-links {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            margin-left: auto;
+            margin-bottom: 0;
+            padding: 0;
+            align-items: center;
+            background-color: lightgray;
+        }
+
+        .navbar-links li {
+            position: relative;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: #000;
+            padding: 0.5rem 1rem;
+            display: block;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .navbar-links a.active {
+            color: #007bff;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+            z-index: 1000;
+        }
+
+        .dropdown-item {
+            padding: 0.5rem 1rem;
+            color: #333;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: lightgray;
+            color: #fff;
+        }
+
+        .dropdown-item i {
+            margin-right: 0.5rem;
+        }
+
+        .nav-item.dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Hamburger Menu Styles */
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .navbar-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #fff;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                padding: 1rem;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+
+            .navbar-links.active {
+                display: flex;
+            }
+
+            .navbar-links li {
+                margin: 0.5rem 0;
+            }
+
+            .navbar-logo {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .logo-img {
+                height: 50px;
+                width: 50px;
+                object-fit: contain;
+            }
+
+            .logo-title-motto-text {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .navbar-title {
+                font-size: 1.5rem;
+                font-weight: bold;
+                color: black;
+            }
+
+            .navbar-motto {
+                font-size: 0.8rem;
+                color: black;
+                align-self: flex-end;
+            }
+
+            .navbar-links {
+                list-style: none;
+                display: flex;
+                text-align: left;
+                gap: 1rem;
+                margin-left: auto;
+                margin-bottom: 0;
+                background: whitesmoke;
+            }
+
+            .navbar-links li {
+                position: relative;
+            }
+
+            .navbar-links a {
+                text-decoration: none;
+                background: whitesmoke;
+                color: #000;
+                padding: 0.5rem 1rem;
+                display: block;
+                transition: background 0.2s, color 0.2s;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background: #f9f9f9;
+            }
+
+            /* Loading spinner */
+            .spinner-border {
+                width: 1rem;
+                height: 1rem;
+                border-width: 0.15em;
+            }
+
+            .dropdown-toggle::after {
+                display: none;
+            }
+        }
+
+        .booking-container {
+            border: 2px solid lightgray;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .input-group {
+            border-radius: 50px;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: white;
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .booking-form label {
+            text-align: left;
+        }
+
+        .booking-form input,
+        .booking-form select {
+            width: 100%;
+            max-width: 100%;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            text-align: center;
+            min-height: 1.5em;
+        }
+
+
+
+        .booking-history-container {
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+
+        .booking-history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .booking-history-table th,
+        .booking-history-table td {
+            border: 1px solid #ddd;
+            padding: 12px 16px;
+            text-align: left;
+            transition: background-color 0.2s ease;
+        }
+
+        .booking-history-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .booking-history-table tr:hover td {
+            background-color: #f8f9fa;
+            box-shadow: #a5a5a5;
+            transition-duration: 1.0s;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            transform: scale(1.05);
+        }
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .booking-container {
+                max-width: 95%;
+                padding: 1rem;
+            }
+
+            .booking-history-table {
+                font-size: 0.85rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        .main-footer,
+        .enhanced-footer {
+            background: black;
+            color: white;
+            margin-top: 40px;
+            margin-bottom: 50px;
+            height: 50px;
+            min-height: 99px;
+        }
+
+        .footer-content,
+        .enhanced {
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Payment Gateway Styles */
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .payment-method-card {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .payment-method-card:hover {
+            border-color: #4a6ee0;
+            box-shadow: 0 4px 15px rgba(74, 110, 224, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .payment-method-icon {
+            color: #4a6ee0;
+            margin-bottom: 15px;
+        }
+
+        .payment-method-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .payment-method-card p {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .payment-method-card .small {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .payment-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .payment-form .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .payment-form .form-control,
+        .payment-form .form-select {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            padding: 12px;
+            font-size: 1rem;
+        }
+
+        .payment-form .form-control:focus,
+        .payment-form .form-select:focus {
+            border-color: #4a6ee0;
+            box-shadow: 0 0 0 0.2rem rgba(74, 110, 224, 0.25);
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            color: #666;
+        }
+
+        .payment-form .btn-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .payment-form .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .payment-form .alert {
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .payment-form .alert-info {
+            border-left-color: #17a2b8;
+            background-color: #d1ecf1;
+        }
+
+        .payment-form .alert-warning {
+            border-left-color: #ffc107;
+            background-color: #fff3cd;
+        }
+
+        #paymentModal .modal-xl {
+            max-width: 900px;
+        }
+
+        @media (max-width: 768px) {
+            .payment-methods-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #paymentModal .modal-xl {
+                max-width: 95%;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg d-flex align-items-center">
+        <div class="container-fluid p-0">
+            <div class="navbar-logo d-flex align-items-center">
+                <img src="{% static 'logo/Zam.png' %}" alt="ZamTravel Logo" class="logo-img">
+                <div class="logo-title-motto-text">
+                    <span class="navbar-title">Zam-Travel</span>
+                    <span class="navbar-motto">Guiding You Through Zambia</span>
+                </div>
+            </div>
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-links navbar-nav ms-auto">
+                    <li class="nav-item"><a href="/" class="nav-link active">Home</a></li>
+                    <li class="nav-item dropdown enhanced-dropdown">
+                        <a class="nav-link dropdown-toggle" href="javascript:void(0)" role="button"
+                            data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
+                            Options
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/booking/"><i
+                                        class="fas fa-ticket-alt me-2"></i>Booking</a></li>
+                            <li><a class="dropdown-item" href="/history/"><i
+                                        class="fas fa-clipboard-list me-2"></i>Management</a></li>
+                            <li><a class="dropdown-item" href="/transport/"><i class="fas fa-bus me-2"></i>Transport</a>
+                            </li>
+                            <li><a class="dropdown-item" href="/accommodations/"><i
+                                        class="fas fa-bed me-2"></i>Accommodations</a></li>
+                            <li><a class="dropdown-item" href="/about/"><i class="fas fa-user-tie me-2"></i>About us</a>
+                            </li>
+                            <li><a class="dropdown-item" href="/profile/"><i class="fas fa-user me-2"></i>User
+                                    profile</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="/auth/"><i class="fas fa-sign-out-alt"></i>Log Out</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav><br><br>
+
+
+    <main>
+        <section class="section booking-section">
+            <div class="booking-container enhanced-card">
+                <h2 style="margin-bottom: 18px;">Book Your Tour</h2>
+                <form class="booking-form" id="bookingForm">
+                    <label for="customerName">Full Name</label>
+                    <div class="input-group">
+                        <input type="text" id="customerName" name="customerName" placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <label for="email">Your Email</label>
+                    <div class="input-group">
+                        <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                    </div>
+
+                    <label for="tour">Choose Destination</label>
+                    <select id="tour" name="tour" required>
+                        <option value="">--Select- destination-</option>
+                        <option value="Kafue national park">Kafue national park</option>
+                        <option value="South luangwa national park">South luangwa national park</option>
+                        <option value="Liuwa plain">Liuwa plain</option>
+                        <option value="Bangweulu wetlands">Bangweulu wetlands</option>
+                        <option value="Shiwa ng'andu estate">Shiwa ng'andu estate</option>
+                        <option value="Moto moto museum">Moto moto museum</option>
+                        <option value="kalimba">kalimba reptile park</option>
+                        <option value="samfya">Samfya beach</option>
+                        <option value="park">Sioma ngwezi national park</option>
+                    </select>
+
+                    <label for="people">Number of People</label>
+                    <div class="input-group">
+                        <input type="number" id="people" name="people" min="1" value="1" required>
+                    </div>
+
+                    <label for="amount">Amount (ZMW)</label>
+                    <select id="amount" name="amount" class="dropdown" required>
+                        <option value="">--Select amount--</option>
+                        <option value="500">K500.00 - Kafue</option>
+                        <option value="650">K650.00 - South Luangwa</option>
+                        <option value="345">K345.00 - Western</option>
+                        <option value="800">K800.00 - North Western</option>
+                        <option value="530">K530.00 - Muchinga</option>
+                        <option value="500">K500.00 - Mbala</option>
+                        <option value="320">K320.00 - Lusaka</option>
+                        <option value="570">K570.00 - Luapula</option>
+                        <option value="700">K700.00 - Western</option>
+                    </select>
+
+                    <label for="transportType" style="text-align: left;">Transport Type</label>
+                    <select id="transportType" name="transportType" required>
+                        <option value="">--Select transport type--</option>
+                        <option value="300">K300 - Bus</option>
+                        <option value="400">K400 - Plane</option>
+                        <option value="540">K540 - Rental car</option>
+                    </select>
+
+                    <label for="from">From</label>
+                    <div class="input-group">
+                        <input type="text" id="from" name="from" placeholder="Departure location" required>
+                    </div>
+
+                    <label for="to">To</label>
+                    <div class="input-group">
+                        <input type="text" id="to" name="to" placeholder="Destination" required>
+                    </div>
+
+                    <label for="date">Date</label>
+                    <div class="input-group">
+                        <input type="date" id="date" name="date" required>
+                    </div>
+
+                    <label for="payment">Payment Method</label>
+                    <select id="payment" name="payment" required>
+                        <option value="">--Select payment method--</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Mobile Money">Mobile Money</option>
+                    </select>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary enhanced-btn">Submit</button>
+                        <button type="reset" class="btn-secondary enhanced-btn">Reset</button>
+                    </div>
+                    <div id="formMessage" class="form-message" aria-live="polite"></div>
+                </form>
+
+                <!-- Receipt Modal -->
+                <div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header" style="background: linear-gradient(135deg, #0d6efd, #0b5ed7);">
+                                <h5 class="modal-title text-white" id="receiptModalLabel">
+                                    <i class="fas fa-check-circle me-2"></i>Booking Confirmed!
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body p-4" id="receiptContent">
+                                <!-- Receipt content will be inserted here -->
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times me-1"></i>Close
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="window.print()">
+                                    <i class="fas fa-print me-1"></i>Print Receipt
+                                </button>
+                                <button type="button" class="btn btn-success"
+                                    onclick="window.location.href='/history/'">
+                                    <i class="fas fa-history me-1"></i>View History
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- Payment Gateway Modal -->
+        <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header" style="background: linear-gradient(135deg, #4a6ee0, #3a5bd9);">
+                        <h5 class="modal-title text-white" id="paymentModalLabel">
+                            <i class="fas fa-lock me-2"></i>Secure Payment
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <!-- Payment Amount Summary -->
+                        <div class="alert alert-info mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-info-circle me-2"></i>Total Amount to Pay:</span>
+                                <span class="h4 mb-0" id="paymentTotalAmount">ZMW 0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Payment Methods Container -->
+                        <div id="paymentMethodsContainer">
+                            <!-- Payment methods will be loaded here by JavaScript -->
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading payment methods...</span>
+                                </div>
+                                <p class="mt-3 text-muted">Loading payment options...</p>
+                            </div>
+                        </div>
+
+                        <!-- Payment Form Container (hidden initially) -->
+                        <div id="paymentFormContainer" style="display: none;">
+                            <!-- Payment forms will be loaded here by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main><br><br>
+
+    <footer class="main-footer enhanced-footer bg-dark text-white mt-auto">
+        <div class="footer-content enhanced py-3">
+            <p class="mb-0">Copyright &copy; 2025 Zam-Travel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Django-integrated booking API -->
+    <script src="{% static 'js/django-auth.js' %}"></script>
+    <script src="{% static 'js/django-booking.js' %}"></script>
+    <script src="{% static 'js/payment-gateway.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function cancelBooking(bookingId) {
+            const bookings = JSON.parse(localStorage.getItem('bookingHistory')) || [];
+            // Support both legacy "bookingId" and new "id" keys
+            const bookingIndex = bookings.findIndex(b => (b.bookingId || b.id) === bookingId);
+
+            if (bookingIndex === -1) {
+                alert('Booking not found!');
+                return;
+            }
+
+            const booking = bookings[bookingIndex];
+            const travelDate = new Date(booking.date);
+            const today = new Date();
+            const diffTime = travelDate.getTime() - today.getTime();
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            if (diffDays < 2) {
+                alert('Cancellations must be made at least 48 hours before the travel date.');
+                return;
+            }
+
+            if (confirm('Are you sure you want to cancel this booking? A cancellation fee may apply.')) {
+                bookings.splice(bookingIndex, 1);
+                localStorage.setItem('bookingHistory', JSON.stringify(bookings));
+
+                if (typeof emailjs !== 'undefined' && emailjs.send) {
+                    const cancellationEmail = `
+                        <div style="font-family: Arial, sans-serif; padding: 20px;">
+                            <h2>Booking Cancellation Confirmation</h2>
+                            <p>Your booking with ID: ${bookingId} has been cancelled.</p>
+                            <p>Details of cancelled booking:</p>
+                            <ul>
+                                <li>Tour: ${booking.tour}</li>
+                                <li>Date: ${booking.date}</li>
+                                <li>Number of People: ${booking.people}</li>
+                            </ul>
+                            <p>If this cancellation was made in error, please contact us immediately.</p>
+                            <p>Thank you for choosing Zam-Travel.</p>
+                        </div>
+                    `;
+
+                    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
+                        to_email: booking.email,
+                        message: cancellationEmail,
+                        booking_id: bookingId
+                    });
+                }
+
+                alert('Booking cancelled successfully!');
+                loadBookingHistory();
+            }
+        }
+
+        // EmailJS init
+        if (typeof emailjs !== 'undefined' && emailjs.init) {
+            emailjs.init('YOUR_USER_ID');
+        }
+
+        // Generate a unique booking ID
+        function generateBookingId() {
+            return 'BK' + Date.now().toString().slice(-6);
+        }
+
+        // Save booking to history
+        function saveBookingToHistory(bookingData) {
+            try {
+                const bookings = JSON.parse(localStorage.getItem('bookingHistory') || '[]');
+                bookings.push(bookingData);
+                localStorage.setItem('bookingHistory', JSON.stringify(bookings));
+                console.log('Booking saved to history:', bookingData);
+                return true;
+            } catch (error) {
+                console.error('Error saving booking to history:', error);
+                return false;
+            }
+        }
+
+        // On booking.html there is no history table to render; define a no-op to avoid errors
+        function loadBookingHistory() {
+            // Intentionally empty; actual rendering happens on history.html
+        }
+
+        // Note: Removed custom hamburger toggle as Bootstrap handles the navbar collapse natively.
+        // If custom hamburger is needed, add a button with class 'hamburger' to HTML and adjust.
+
+
+
+        // Function to save booking to Django API
+        async function saveToDjangoAPI(bookingData, form, submitBtn, formMessage, totalAmount, transportCost, grandTotal) {
+            try {
+                const response = await fetch('/api/bookings/create/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify(bookingData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const booking = result.booking;
+
+                    // Save to localStorage for history page
+                    saveBookingToHistory({
+                        id: booking.booking_id,
+                        bookingId: booking.booking_id,
+                        customerName: booking.customer_name,
+                        email: booking.email,
+                        tour: booking.tour,
+                        people: booking.number_of_people,
+                        amount: booking.amount_per_person,
+                        transportType: booking.transport_type,
+                        from: booking.departure_location,
+                        to: booking.arrival_location,
+                        date: booking.travel_date,
+                        payment: booking.payment_method,
+                        status: booking.status,
+                        bookingDate: booking.created_at
+                    });
+
+                    // Show success message
+                    formMessage.textContent = 'Booking created! Proceeding to payment...';
+                    formMessage.style.color = 'green';
+
+                    // Reset form
+                    form.reset();
+
+                    // Trigger payment modal
+                    setTimeout(() => {
+                        // Update payment amount display
+                        document.getElementById('paymentTotalAmount').textContent = `ZMW ${grandTotal.toFixed(2)}`;
+                        
+                        // Show payment modal with booking data
+                        if (typeof paymentGateway !== 'undefined') {
+                            paymentGateway.showPaymentModal({
+                                booking_id: booking.booking_id,
+                                total: grandTotal,
+                                currency: 'ZMW',
+                                transport_cost: transportCost,
+                                customer_name: booking.customer_name,
+                                email: booking.email
+                            });
+                        } else {
+                            console.error('Payment gateway not initialized');
+                            alert('Payment system is loading. Please try again in a moment.');
+                        }
+                    }, 1000);
+                } else {
+                    throw new Error(result.message || 'Booking failed');
+                }
+            } catch (error) {
+                console.error('Booking error:', error);
+                formMessage.textContent = 'Error: ' + error.message;
+                formMessage.style.color = 'red';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Submit';
+            }
+        }
+
+        // Function to get CSRF token
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Function to show receipt modal
+        function showReceiptModal(booking, totalAmount, transportCost, grandTotal) {
+            const receipt = `
+                <div class="receipt-container">
+                    <div class="text-center mb-4 pb-3 border-bottom">
+                        <img src="/static/logo/Zam.png" alt="Zam-Travel" style="width: 60px; height: 60px; margin-bottom: 10px;">
+                        <h3 class="mb-1" style="color: #333;">Zam-Travel</h3>
+                        <p class="text-muted mb-0" style="font-size: 0.9rem;">Guiding You Through Zambia</p>
+                    </div>
+                    
+                    <div class="text-center mb-4">
+                        <h4 class="text-primary mb-2">Payment Receipt</h4>
+                        <div class="d-flex justify-content-between align-items-center px-3">
+                            <span><strong>Booking ID:</strong> <span class="badge bg-primary">${booking.booking_id}</span></span>
+                            <span class="text-muted"><strong>Date:</strong> ${new Date().toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="text-secondary mb-3 pb-2 border-bottom"><i class="fas fa-user me-2"></i>Customer Details</h5>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Name:</span>
+                            <span class="receipt-value">${booking.customer_name}</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Email:</span>
+                            <span class="receipt-value">${booking.email}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="text-secondary mb-3 pb-2 border-bottom"><i class="fas fa-map-marked-alt me-2"></i>Tour Details</h5>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Tour Package:</span>
+                            <span class="receipt-value">${booking.tour}</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Travel Date:</span>
+                            <span class="receipt-value">${new Date(booking.travel_date).toLocaleDateString()}</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Number of People:</span>
+                            <span class="receipt-value">${booking.number_of_people}</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">From:</span>
+                            <span class="receipt-value">${booking.departure_location}</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">To:</span>
+                            <span class="receipt-value">${booking.arrival_location}</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Transport:</span>
+                            <span class="receipt-value">${booking.transport_type}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="text-secondary mb-3 pb-2 border-bottom"><i class="fas fa-money-bill-wave me-2"></i>Payment Details</h5>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Price per Person:</span>
+                            <span class="receipt-value">ZMW ${booking.amount_per_person}</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Subtotal (${booking.number_of_people} × ${booking.amount_per_person}):</span>
+                            <span class="receipt-value">ZMW ${totalAmount.toFixed(2)}</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Transport Cost:</span>
+                            <span class="receipt-value">ZMW ${transportCost.toFixed(2)}</span>
+                        </div>
+                        <div class="receipt-row receipt-total bg-light p-3 rounded">
+                            <span class="receipt-label fs-5"><strong>Grand Total:</strong></span>
+                            <span class="receipt-value fs-5 text-success"><strong>ZMW ${grandTotal.toFixed(2)}</strong></span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Payment Method:</span>
+                            <span class="receipt-value"><span class="badge bg-info">${booking.payment_method}</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="receipt-footer text-center pt-3 border-top">
+                        <p class="mb-2"><i class="fas fa-check-circle text-success me-1"></i>Thank you for choosing Zam-Travel!</p>
+                        <p class="text-muted small mb-0">For any queries, contact us at <a href="mailto:support@zam-travel.com">support@zam-travel.com</a></p>
+                    </div>
+                </div>
+            `;
+
+            const receiptModal = new bootstrap.Modal(document.getElementById('receiptModal'));
+            const receiptContent = document.getElementById('receiptContent');
+            if (receiptContent) {
+                receiptContent.innerHTML = receipt;
+                receiptModal.show();
+            }
+        }
+
+        // Ensure form handler is only attached once
+        const bookingForm = document.getElementById('bookingForm');
+        if (bookingForm && !bookingForm.dataset.listenerAttached) {
+            bookingForm.dataset.listenerAttached = 'true';
+            bookingForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const form = e.target;
+                const formMessage = document.getElementById('formMessage');
+                const email = form.email.value.trim();
+                const tourSelect = form.tour;
+                const tour = tourSelect.options[tourSelect.selectedIndex].text || tourSelect.value;
+                const date = form.date.value;
+                const people = form.people.value;
+                const amount = form.amount.value;
+                const payment = form.payment.value;
+                const transportSelect = form.transportType;
+                const transportType = transportSelect.options[transportSelect.selectedIndex].text || transportSelect.value;
+                const from = form.from.value.trim();
+                const to = form.to.value.trim();
+
+                // Form validation
+                if (!email || !tour || !date || !people || !amount || !payment || !transportType || !from || !to) {
+                    formMessage.textContent = 'Please fill in all fields.';
+                    formMessage.style.color = 'red';
+                    return;
+                }
+
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    formMessage.textContent = 'Please enter a valid email address.';
+                    formMessage.style.color = 'red';
+                    return;
+                }
+
+                const today = new Date();
+                const selectedDate = new Date(date);
+                today.setHours(0, 0, 0, 0);
+                if (selectedDate < today) {
+                    formMessage.textContent = 'Please select a valid date (not in the past).';
+                    formMessage.style.color = 'red';
+                    return;
+                }
+
+                if (isNaN(people) || Number(people) < 1) {
+                    formMessage.textContent = 'Number of people must be at least 1.';
+                    formMessage.style.color = 'red';
+                    return;
+                }
+
+                // Calculate costs
+                const totalAmount = Number(amount) * Number(people);
+                const transportCost = parseInt(transportType.match(/\d+/)[0]) || 0;
+                const grandTotal = totalAmount + transportCost;
+
+                // Create booking object for Django API
+                const bookingData = {
+                    customer_name: form.customerName.value.trim(),
+                    email: email,
+                    tour: tour,
+                    travel_date: date,
+                    number_of_people: parseInt(people),
+                    transport_type: transportType,
+                    departure_location: from,
+                    arrival_location: to,
+                    amount_per_person: parseFloat(amount),
+                    transport_cost: transportCost,
+                    total_price: grandTotal,
+                    payment_method: payment,
+                    payment_status: 'Pending',
+                    status: 'pending'
+                };
+
+                // Disable submit button
+                const submitBtn = form.querySelector('button[type="submit"]');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+
+                // Send booking to Django API
+                saveToDjangoAPI(bookingData, form, submitBtn, formMessage, totalAmount, transportCost, grandTotal);
+            });
+        }
+
+        // Fix navbar collapse on mobile
+        const navbarToggler = document.querySelector('.navbar-toggler');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+
+        if (navbarToggler && navbarCollapse) {
+            // Ensure mobile menu closes when clicking links
+            const navLinks = navbarCollapse.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                });
+            });
+        }
+
+        // Debug navigation clicks
+        document.querySelectorAll('a[href]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                console.log('Navigation click:', href);
+
+                // Ensure external links work
+                if (href.startsWith('http')) {
+                    e.preventDefault();
+                    window.open(href, '_blank', 'noopener,noreferrer');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
